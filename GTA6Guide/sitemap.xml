@@ -4,13 +4,13 @@
     <loc>https://gamepanduan.com/GTA6Guide/</loc>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-06-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://gamepanduan.com/GTA6Guide/index.html</loc>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-06-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://gamepanduan.com/GTA6Guide/release-date.html</loc>
@@ -90,4 +90,9 @@
     <changefreq>yearly</changefreq>
     <lastmod>2026-06-29</lastmod>
   </url>
+  <url>
+    <loc>https://gamepanduan.com/GTA6Guide/secrets.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
 </urlset>
+
