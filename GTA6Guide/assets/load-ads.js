@@ -1,42 +1,26 @@
 async function loadAds() {
-  const adsContainers = document.querySelectorAll('[data-ads-path]');
-
-  for (const container of adsContainers) {
-    const adsPath = container.getAttribute('data-ads-path');
-
+  const containers = document.querySelectorAll("[data-ads-path]");
+  for (const container of containers) {
     try {
-      const response = await fetch(adsPath);
+      const response = await fetch(container.getAttribute("data-ads-path"));
       if (!response.ok) continue;
-
-      const html = await response.text();
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(html, 'text/html');
-
-      const headScripts = doc.querySelectorAll('script[data-ad-position="head"]');
-      headScripts.forEach(script => {
-        const newScript = document.createElement('script');
-        newScript.setAttribute('data-ad-position', 'head');
-        newScript.src = script.getAttribute('src');
-        document.head.appendChild(newScript);
-      });
-
-      const bodyContent = doc.querySelector('.amazon-section, .disclaimer, .accelerator-section');
-      if (bodyContent) {
-        container.innerHTML = bodyContent.outerHTML;
+      const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+      const sections = doc.querySelectorAll(".amazon-section, .disclaimer, .accelerator-section");
+      container.replaceChildren(...Array.from(sections, section => document.importNode(section, true)));
+      for (const script of doc.querySelectorAll("script[data-ad-position]")) {
+        const raw = script.getAttribute("src");
+        if (!raw) continue;
+        const src = new URL(raw, response.url || document.baseURI).href;
+        if (Array.from(document.scripts).some(existing => existing.src === src)) continue;
+        const copy = document.createElement("script");
+        copy.src = src;
+        copy.setAttribute("data-ad-position", script.getAttribute("data-ad-position"));
+        (script.getAttribute("data-ad-position") === "head" ? document.head : document.body).appendChild(copy);
       }
-
-      const bodyScripts = doc.querySelectorAll('script[data-ad-position="body"]');
-      bodyScripts.forEach(script => {
-        const newScript = document.createElement('script');
-        newScript.setAttribute('data-ad-position', 'body');
-        newScript.src = script.getAttribute('src');
-        document.body.appendChild(newScript);
-      });
-
     } catch (error) {
-      console.log('Failed to load ads:', error);
+      console.warn("Advertisement section unavailable.", error);
     }
   }
 }
+document.addEventListener("DOMContentLoaded", loadAds);
 
-document.addEventListener('DOMContentLoaded', loadAds);
