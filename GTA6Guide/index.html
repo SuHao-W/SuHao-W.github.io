@@ -17,7 +17,7 @@
     <div class="container">
       <nav>
         <a href="index.html" class="logo"><img src="assets/images/logo.jpg" alt="GTA 6 Guide"></a>
-        <ul class="nav-links">
+        <ul class="nav-links" id="main-nav-links">
           <li><a href="index.html" class="active">Home</a></li>
           <li><a href="secrets.html">Secrets</a></li>
           <li><a href="map/index.html">Map</a></li>
@@ -26,7 +26,7 @@
           <li><a href="tools/gta6-profit-calculator.html">Tools</a></li>
           <li><a href="faq.html">FAQ</a></li>
         </ul>
-        <div class="menu-toggle"><span></span><span></span><span></span></div>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="main-nav-links" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
       </nav>
     </div>
   </header>
@@ -200,11 +200,23 @@
 
   <script src="assets/load-ads.js"></script>
   <script>
-    document.querySelector('.menu-toggle').addEventListener('click', function() {
-      document.querySelector('.nav-links').classList.toggle('active');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menuLinks = document.querySelector('.nav-links');
+    function setMenuOpen(open) {
+      menuLinks.classList.toggle('active', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+    }
+    menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
     });
   </script>
   <style>
+    .menu-toggle { background: transparent; border: 0; padding: 10px; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+    .menu-toggle:focus-visible { outline: 3px solid #ffd28c; outline-offset: 3px; }
     .last-updated {
       font-size: 0.85rem;
       color: var(--text-muted);
